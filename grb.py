@@ -25,10 +25,14 @@ print('Using pyvo version ', pyvo.version.version)
 print('Using astropy version ', astropy.version.version)
 print('Using astroquery version ', astroquery.version.version)
 
+
+
 import warnings
 from astropy.utils.exceptions import AstropyWarning
 from astropy.coordinates import SkyCoord
 import astropy.units as u
+
+import Prism_ListObj
 
 warnings.simplefilter('ignore', category=AstropyWarning)
 
@@ -113,7 +117,7 @@ for o in range(nb_objs):
     ra = coord.ra.to_string(unit=u.hour, sep=' ')
     dec = coord.dec.to_string(unit=u.deg, sep=' ')
 
-    print(f'ra={ra} dec={dec}')
+    #print(f'ra={ra} dec={dec}')
 
     Prism_ListObj.AddObj(f'{name}', f'{ra}', f'{dec}', f'{mag}', f'{comment}')
 
